@@ -1,6 +1,7 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Toaster } from "./components/ui/sonner";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import MessengerWidget from "./components/MessengerWidget";
