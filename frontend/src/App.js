@@ -47,6 +47,7 @@ function App() {
             <Route path="/admin" element={<Admin />} />
           </Routes>
         </AppLayout>
+        <Toaster position="top-right" richColors />
       </BrowserRouter>
     </div>
   );
