@@ -132,8 +132,31 @@ const ServiceDetail = () => {
   };
 
   const handleGetQuote = () => {
-    // In real app, this would save to DB
-    alert(`Розрахунок: ${calculatePrice()} грн\n\nЗалишіть контактні дані для точного розрахунку.`);
+    setShowLeadForm(true);
+  };
+
+  const handleLeadSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    try {
+      await axios.post(`${API}/calculator-leads`, {
+        ...leadData,
+        service: service.title,
+        quantity: calculatorValues.teeth,
+        type: calculatorValues.type,
+        calculated_price: calculatePrice()
+      });
+
+      toast.success('Дякуємо! Наш менеджер зв\'яжеться з вами для точного розрахунку.');
+      setShowLeadForm(false);
+      setLeadData({ name: '', phone: '', email: '' });
+    } catch (error) {
+      console.error('Error submitting calculator lead:', error);
+      toast.error('Виникла помилка. Будь ласка, спробуйте ще раз.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
