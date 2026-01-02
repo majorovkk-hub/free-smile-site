@@ -1,0 +1,109 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Phone, Mail } from 'lucide-react';
+
+const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { path: '/', label: 'Головна' },
+    { path: '/about', label: 'Про клініку' },
+    { path: '/services', label: 'Послуги' },
+    { path: '/gallery', label: 'Галерея' },
+    { path: '/prices', label: 'Ціни' },
+    { path: '/blog', label: 'Блог' },
+    { path: '/contacts', label: 'Контакти' }
+  ];
+
+  const isActive = (path) => location.pathname === path;
+
+  return (
+    <nav className="bg-white border-b border-[var(--border-light)] sticky top-0 z-50">
+      <div className="container-custom">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link to="/" className="flex items-center">
+            <span className="text-2xl font-bold" style={{ fontFamily: 'Unbounded, sans-serif', color: 'var(--text-primary)' }}>
+              Free Smile
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`relative py-2 text-sm font-medium transition-colors ${
+                  isActive(link.path)
+                    ? 'text-[var(--interactive-base)]'
+                    : 'text-[var(--text-primary)] hover:text-[var(--interactive-base)]'
+                }`}
+                style={{ fontFamily: 'Manrope, sans-serif' }}
+              >
+                {link.label}
+                {isActive(link.path) && (
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[var(--interactive-base)]"></span>
+                )}
+              </Link>
+            ))}
+          </div>
+
+          {/* Contact Info & CTA */}
+          <div className="hidden lg:flex items-center gap-4">
+            <a href="tel:+380671234567" className="flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--interactive-base)] transition-colors">
+              <Phone size={16} />
+              +38 (067) 123-45-67
+            </a>
+            <Link to="/contacts" className="btn-primary-filled">
+              Записатись
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="lg:hidden p-2"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div className="lg:hidden py-4 border-t border-[var(--border-light)]">
+            <div className="flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`py-2 text-sm font-medium ${
+                    isActive(link.path)
+                      ? 'text-[var(--interactive-base)]'
+                      : 'text-[var(--text-primary)]'
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pt-4 border-t border-[var(--border-light)]">
+                <a href="tel:+380671234567" className="flex items-center gap-2 text-sm text-[var(--text-secondary)] mb-4">
+                  <Phone size={16} />
+                  +38 (067) 123-45-67
+                </a>
+                <Link to="/contacts" className="btn-primary-filled w-full" onClick={() => setIsOpen(false)}>
+                  Записатись
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default Navigation;
