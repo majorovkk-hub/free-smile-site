@@ -1,6 +1,6 @@
 import React from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import MessengerWidget from "./components/MessengerWidget";
@@ -12,25 +12,40 @@ import Gallery from "./pages/Gallery";
 import Prices from "./pages/Prices";
 import Blog from "./pages/Blog";
 import Contacts from "./pages/Contacts";
+import Admin from "./pages/Admin";
+
+function AppLayout({ children }) {
+  const location = useLocation();
+  const isAdminPage = location.pathname.startsWith('/admin');
+
+  return (
+    <>
+      {!isAdminPage && <Navigation />}
+      {children}
+      {!isAdminPage && <Footer />}
+      {!isAdminPage && <MessengerWidget />}
+    </>
+  );
+}
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Navigation />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:serviceId" element={<ServiceDetail />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/prices" element={<Prices />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:postId" element={<Blog />} />
-          <Route path="/contacts" element={<Contacts />} />
-        </Routes>
-        <Footer />
-        <MessengerWidget />
+        <AppLayout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:serviceId" element={<ServiceDetail />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/prices" element={<Prices />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:postId" element={<Blog />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/admin" element={<Admin />} />
+          </Routes>
+        </AppLayout>
       </BrowserRouter>
     </div>
   );
