@@ -174,9 +174,9 @@ const Contacts = () => {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn-primary-filled w-full flex items-center justify-center gap-2">
+                <button type="submit" disabled={submitting} className="btn-primary-filled w-full flex items-center justify-center gap-2">
                   <Send size={16} />
-                  Відправити заявку
+                  {submitting ? 'Відправлення...' : 'Відправити заявку'}
                 </button>
 
                 <p className="body-small text-[var(--text-secondary)]">
