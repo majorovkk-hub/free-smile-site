@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { prices } from '../mock';
 import { Download, Check } from 'lucide-react';
+import axios from 'axios';
+import { toast } from 'sonner';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Prices = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -9,6 +14,9 @@ const Prices = () => {
     quantity: 1,
     type: 'premium'
   });
+  const [showLeadForm, setShowLeadForm] = useState(false);
+  const [leadData, setLeadData] = useState({ name: '', phone: '', email: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   const priceList = {
     veneers: { basic: 8000, premium: 15000, ultra: 18000 },
