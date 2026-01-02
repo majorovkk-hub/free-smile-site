@@ -131,9 +131,51 @@ const Prices = () => {
                     <span className="body-large font-medium">Орієнтовна вартість:</span>
                     <span className="price-tag">{calculateTotal().toLocaleString()} грн</span>
                   </div>
-                  <button className="btn-primary-filled w-full">
-                    Отримати точний розрахунок
-                  </button>
+                  
+                  {!showLeadForm ? (
+                    <button onClick={handleGetQuote} className="btn-primary-filled w-full">
+                      Отримати точний розрахунок
+                    </button>
+                  ) : (
+                    <form onSubmit={handleLeadSubmit} className="space-y-4">
+                      <div className="form-group">
+                        <input
+                          type="text"
+                          value={leadData.name}
+                          onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
+                          className="form-input"
+                          placeholder="Ваше ім'я *"
+                          required
+                        />
+                      </div>
+                      <div className="form-group">
+                        <input
+                          type="tel"
+                          value={leadData.phone}
+                          onChange={(e) => setLeadData({ ...leadData, phone: e.target.value })}
+                          className="form-input"
+                          placeholder="Телефон *"
+                          required
+                        />
+                      </div>
+                      <div className="form-group">
+                        <input
+                          type="email"
+                          value={leadData.email}
+                          onChange={(e) => setLeadData({ ...leadData, email: e.target.value })}
+                          className="form-input"
+                          placeholder="Email"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="btn-primary-filled w-full"
+                      >
+                        {submitting ? 'Відправка...' : 'Відправити'}
+                      </button>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
