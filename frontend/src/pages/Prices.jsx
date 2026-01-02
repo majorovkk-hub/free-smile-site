@@ -30,6 +30,41 @@ const Prices = () => {
     return basePrice * calculatorValues.quantity;
   };
 
+  const handleGetQuote = () => {
+    setShowLeadForm(true);
+  };
+
+  const handleLeadSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    try {
+      const serviceNames = {
+        veneers: 'Вініри',
+        implants: 'Імплантація',
+        aligners: 'Елайнери',
+        surgery: 'Хірургія'
+      };
+
+      await axios.post(`${API}/calculator-leads`, {
+        ...leadData,
+        service: serviceNames[calculatorValues.service],
+        quantity: calculatorValues.quantity,
+        type: calculatorValues.type,
+        calculated_price: calculateTotal()
+      });
+
+      toast.success('Дякуємо! Наш менеджер зв\'яжеться з вами для точного розрахунку.');
+      setShowLeadForm(false);
+      setLeadData({ name: '', phone: '', email: '' });
+    } catch (error) {
+      console.error('Error submitting calculator lead:', error);
+      toast.error('Виникла помилка. Будь ласка, спробуйте ще раз.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const filteredPrices = selectedCategory === 'all'
     ? prices
     : prices.filter(p => p.category === selectedCategory);
