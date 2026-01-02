@@ -297,7 +297,8 @@ const Home = () => {
             <p className="body-large mb-8">
               Пройдіть швидкий тест і отримайте персональну рекомендацію
             </p>
-            {quizStep < quizQuestions.length && (
+            
+            {!showLeadCapture && quizStep < quizQuestions.length && (
               <div className="bg-white text-[var(--text-primary)] p-8">
                 <h3 className="heading-3 mb-6">
                   {quizQuestions[quizStep].question}
@@ -316,6 +317,52 @@ const Home = () => {
                 <p className="body-small mt-4 text-[var(--text-secondary)]">
                   Крок {quizStep + 1} з {quizQuestions.length}
                 </p>
+              </div>
+            )}
+
+            {showLeadCapture && (
+              <div className="bg-white text-[var(--text-primary)] p-8">
+                <h3 className="heading-3 mb-6">
+                  Залишіть свої контакти для отримання результатів
+                </h3>
+                <form onSubmit={handleLeadSubmit} className="space-y-4">
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      value={leadData.name}
+                      onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
+                      className="form-input"
+                      placeholder="Ваше ім'я *"
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="tel"
+                      value={leadData.phone}
+                      onChange={(e) => setLeadData({ ...leadData, phone: e.target.value })}
+                      className="form-input"
+                      placeholder="Телефон *"
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="email"
+                      value={leadData.email}
+                      onChange={(e) => setLeadData({ ...leadData, email: e.target.value })}
+                      className="form-input"
+                      placeholder="Email (необов'язково)"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={submittingQuiz}
+                    className="btn-primary-filled w-full"
+                  >
+                    {submittingQuiz ? 'Відправка...' : 'Отримати рекомендацію'}
+                  </button>
+                </form>
               </div>
             )}
           </div>
