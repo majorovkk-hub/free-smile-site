@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { services, faqData } from '../mock';
 import { ArrowRight, Check } from 'lucide-react';
+import axios from 'axios';
+import { toast } from 'sonner';
 import {
   Accordion,
   AccordionContent,
@@ -9,10 +11,16 @@ import {
   AccordionTrigger,
 } from '../components/ui/accordion';
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
 const ServiceDetail = () => {
   const { serviceId } = useParams();
   const service = services.find(s => s.id === serviceId);
   const [calculatorValues, setCalculatorValues] = useState({ teeth: 1, type: 'basic' });
+  const [showLeadForm, setShowLeadForm] = useState(false);
+  const [leadData, setLeadData] = useState({ name: '', phone: '', email: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   if (!service) {
     return (
