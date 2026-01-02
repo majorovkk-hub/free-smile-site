@@ -2,12 +2,20 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, Award, Cpu, UserCheck, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { services, benefits, beforeAfter, testimonials, blogPosts, quizQuestions } from '../mock';
+import axios from 'axios';
+import { toast } from 'sonner';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [quizStep, setQuizStep] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState([]);
   const [showStickyBooking, setShowStickyBooking] = useState(false);
+  const [showLeadCapture, setShowLeadCapture] = useState(false);
+  const [leadData, setLeadData] = useState({ name: '', phone: '', email: '' });
+  const [submittingQuiz, setSubmittingQuiz] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
