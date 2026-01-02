@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
+import axios from 'axios';
+import { toast } from 'sonner';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Contacts = () => {
   const [formData, setFormData] = useState({
@@ -11,20 +16,30 @@ const Contacts = () => {
     time: '',
     message: ''
   });
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In real app, this would save to DB
-    alert('Дякуємо за заявку! Наш менеджер зв\'яжеться з вами найближчим часом.');
-    setFormData({
-      name: '',
-      phone: '',
-      email: '',
-      service: '',
-      date: '',
-      time: '',
-      message: ''
-    });
+    setSubmitting(true);
+
+    try {
+      await axios.post(`${API}/appointments`, formData);
+      toast.success('Дякуємо за заявку! Наш менеджер зв\'яжеться з вами найближчим часом.');
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        service: '',
+        date: '',
+        time: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Error submitting appointment:', error);
+      toast.error('Виникла помилка. Будь ласка, спробуйте ще раз або зателефонуйте нам.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
