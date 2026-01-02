@@ -38,11 +38,62 @@ const Home = () => {
     if (quizStep < quizQuestions.length - 1) {
       setQuizStep(quizStep + 1);
     } else {
-      // Quiz completed - in real app, this would save to DB
-      alert('Дякуємо! Наш менеджер зв\'яжеться з вами найближчим часом.');
+      // Quiz completed - show lead capture form
+      setShowLeadCapture(true);
+    }
+  };
+
+  const handleLeadSubmit = async (e) => {
+    e.preventDefault();
+    setSubmittingQuiz(true);
+
+    try {
+      // Calculate recommended service based on answers
+      const recommendedService = calculateRecommendedService(quizAnswers);
+      
+      await axios.post(`${API}/quiz-results`, {
+        ...leadData,
+        answers: quizAnswers,
+        recommended_service: recommendedService
+      });
+      
+      toast.success('Дякуємо! Наш менеджер зв\'яжеться з вами найближчим часом з персональною рекомендацією.');
+      
+      // Reset quiz
       setQuizStep(0);
       setQuizAnswers([]);
+      setShowLeadCapture(false);
+      setLeadData({ name: '', phone: '', email: '' });
+    } catch (error) {
+      console.error('Error submitting quiz:', error);
+      toast.error('Виникла помилка. Будь ласка, спробуйте ще раз.');
+    } finally {
+      setSubmittingQuiz(false);
     }
+  };
+
+  const calculateRecommendedService = (answers) => {
+    // Simple logic to determine recommended service
+    const points = { veneers: 0, implants: 0, aligners: 0, therapy: 0 };
+    answers.forEach(answer => {
+      if (answer.points) {
+        Object.keys(answer.points).forEach(key => {
+          if (points[key] !== undefined) {
+            points[key] += answer.points[key];
+          }
+        });
+      }
+    });
+    
+    const maxService = Object.keys(points).reduce((a, b) => points[a] > points[b] ? a : b);
+    const serviceNames = {
+      veneers: 'Вініри',
+      implants: 'Імплантація',
+      aligners: 'Елайнери',
+      therapy: 'Терапія'
+    };
+    
+    return serviceNames[maxService] || 'Консультація';
   };
 
   const getBenefitIcon = (iconName) => {
