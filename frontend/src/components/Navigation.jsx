@@ -28,16 +28,13 @@ const Navigation = () => {
     <nav className="bg-white border-b border-[var(--border-light)] sticky top-0 z-50">
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
-          {/* Logo with Text */}
-          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          {/* Logo Only (No Text) */}
+          <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
             <img 
               src="/free-smile-logo.png" 
-              alt="Free Smile Logo" 
-              className="h-12 w-auto object-contain"
+              alt="Free Smile Clinic" 
+              className="h-10 md:h-12 w-auto object-contain"
             />
-            <span className="text-xl md:text-2xl font-bold" style={{ fontFamily: 'Unbounded, sans-serif', color: 'var(--text-primary)' }}>
-              Free Smile
-            </span>
           </Link>
 
           {/* Desktop Navigation */}
