@@ -1,30 +1,41 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X, Phone, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   const navLinks = [
-    { path: '/', label: 'Головна' },
-    { path: '/about', label: 'Про клініку' },
-    { path: '/services', label: 'Послуги' },
-    { path: '/gallery', label: 'Галерея' },
-    { path: '/prices', label: 'Ціни' },
-    { path: '/blog', label: 'Блог' },
-    { path: '/contacts', label: 'Контакти' }
+    { path: '/', label: t('nav.home') },
+    { path: '/about', label: t('nav.about') },
+    { path: '/services', label: t('nav.services') },
+    { path: '/gallery', label: t('nav.gallery') },
+    { path: '/prices', label: t('nav.prices') },
+    { path: '/blog', label: t('nav.blog') },
+    { path: '/contacts', label: t('nav.contacts') }
   ];
 
   const isActive = (path) => location.pathname === path;
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  };
 
   return (
     <nav className="bg-white border-b border-[var(--border-light)] sticky top-0 z-50">
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <span className="text-2xl font-bold" style={{ fontFamily: 'Unbounded, sans-serif', color: 'var(--text-primary)' }}>
+          {/* Logo with Text */}
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img 
+              src="/free-smile-logo.png" 
+              alt="Free Smile Logo" 
+              className="h-12 w-auto object-contain"
+            />
+            <span className="text-xl md:text-2xl font-bold" style={{ fontFamily: 'Unbounded, sans-serif', color: 'var(--text-primary)' }}>
               Free Smile
             </span>
           </Link>
