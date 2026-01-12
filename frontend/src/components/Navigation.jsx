@@ -67,8 +67,35 @@ const Navigation = () => {
               <Phone size={16} />
               +38 (067) 123-45-67
             </a>
+            
+            {/* Language Switcher */}
+            <div className="flex items-center gap-1 border-l border-[var(--border-light)] pl-4">
+              <Globe size={16} className="text-[var(--text-secondary)]" />
+              <button
+                onClick={() => changeLanguage('uk')}
+                className={`px-2 py-1 text-sm font-medium transition-colors ${
+                  i18n.language === 'uk'
+                    ? 'text-[var(--interactive-base)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--interactive-base)]'
+                }`}
+              >
+                UA
+              </button>
+              <span className="text-[var(--text-secondary)]">|</span>
+              <button
+                onClick={() => changeLanguage('en')}
+                className={`px-2 py-1 text-sm font-medium transition-colors ${
+                  i18n.language === 'en'
+                    ? 'text-[var(--interactive-base)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--interactive-base)]'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+            
             <Link to="/contacts" className="btn-primary-filled">
-              Записатись
+              {t('common.bookAppointment')}
             </Link>
           </div>
 
