@@ -1,0 +1,218 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "gallery": "Gallery",
+    "prices": "Prices",
+    "blog": "Blog",
+    "contacts": "Contacts"
+  },
+  "common": {
+    "bookAppointment": "Book Appointment",
+    "learnMore": "Learn More",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message",
+    "required": "required",
+    "optional": "optional",
+    "download": "Download",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next"
+  },
+  "hero": {
+    "title": "Free Smile – Freedom to smile confidently!",
+    "subtitle": "Premium dental clinic with 10+ years of experience. Specializing in implantology and aesthetic dentistry.",
+    "ctaConsultation": "Book a Consultation",
+    "ctaServices": "Our Services"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Comprehensive approach to the health and beauty of your smile",
+    "veneers": {
+      "title": "Veneers",
+      "description": "Aesthetic dentistry for the perfect smile",
+      "short": "Hollywood smile in 2 visits"
+    },
+    "implants": {
+      "title": "Implants",
+      "description": "Teeth restoration for life",
+      "short": "Modern premium-class implant systems"
+    },
+    "aligners": {
+      "title": "Aligners",
+      "description": "Invisible teeth straightening",
+      "short": "Comfortable alternative to braces"
+    },
+    "surgery": {
+      "title": "Surgery",
+      "description": "Complex operations without pain",
+      "short": "Modern anesthesia and quick rehabilitation"
+    },
+    "kids": {
+      "title": "Pediatric Dentistry",
+      "description": "Caring approach to young patients",
+      "short": "Psychological approach without fear"
+    }
+  },
+  "benefits": {
+    "title": "Why Choose Free Smile",
+    "experience": {
+      "title": "10+ Years of Experience",
+      "description": "Thousands of successful procedures and satisfied patients"
+    },
+    "equipment": {
+      "title": "Modern Equipment",
+      "description": "Latest technologies from leading global manufacturers"
+    },
+    "approach": {
+      "title": "Individual Approach",
+      "description": "Personal treatment plan for each patient"
+    },
+    "warranty": {
+      "title": "Quality Guarantee",
+      "description": "Lifetime warranty on implantation"
+    }
+  },
+  "beforeAfter": {
+    "title": "Our Patients' Results",
+    "subtitle": "Transformations that speak for themselves",
+    "before": "BEFORE",
+    "after": "AFTER"
+  },
+  "testimonials": {
+    "title": "Patient Reviews"
+  },
+  "quiz": {
+    "title": "Which Procedure is Right for You?",
+    "subtitle": "Take a quick quiz and get a personalized recommendation",
+    "leadCaptureTitle": "Leave your contact details to receive results",
+    "getRecommendation": "Get Recommendation",
+    "step": "Step"
+  },
+  "blog": {
+    "title": "Useful Articles",
+    "viewAll": "All Articles",
+    "readMore": "Read More"
+  },
+  "contact": {
+    "title": "Contacts",
+    "subtitle": "Contact us in a way that's convenient for you",
+    "bookingTitle": "Book an Appointment",
+    "contactInfo": "Contact Information",
+    "address": "Address",
+    "workingHours": "Working Hours",
+    "writeUs": "Write to Us",
+    "howToGetHere": "How to Get Here"
+  },
+  "prices": {
+    "title": "Service Prices",
+    "subtitle": "Transparent pricing without hidden fees. Installment plans and individual payment options.",
+    "calculator": "Price Calculator",
+    "priceList": "Price List",
+    "downloadPdf": "Download PDF",
+    "allServices": "All Services",
+    "paymentOptions": "Payment Options",
+    "fullPayment": "Full Payment",
+    "installment": "0% Installment",
+    "bySteps": "By Installments"
+  },
+  "gallery": {
+    "title": "Results Gallery",
+    "subtitle": "Real transformations of our patients. Every smile is a success story.",
+    "filter": "Filter",
+    "all": "All"
+  },
+  "about": {
+    "title": "About Free Smile",
+    "philosophy": "Our Philosophy",
+    "team": "Our Team",
+    "technology": "Modern Technologies",
+    "volunteering": "Social Responsibility",
+    "virtualTour": "Virtual Clinic Tour"
+  },
+  "admin": {
+    "title": "Free Smile Admin",
+    "login": "Login",
+    "logout": "Logout",
+    "password": "Password",
+    "dashboard": "Dashboard",
+    "refresh": "Refresh",
+    "stats": {
+      "appointments": "Appointments",
+      "quizResults": "Quiz Results",
+      "calculatorLeads": "Calculator",
+      "contactForms": "Contacts",
+      "total": "Total Leads"
+    },
+    "tabs": {
+      "appointments": "Appointments",
+      "quiz": "Quiz",
+      "calculator": "Calculator",
+      "contacts": "Contacts",
+      "siteContent": "Site Content"
+    },
+    "table": {
+      "date": "Created Date",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "service": "Service",
+      "dateTime": "Date/Time",
+      "message": "Message",
+      "recommendation": "Recommendation",
+      "answers": "Answers",
+      "quantity": "Quantity",
+      "type": "Type",
+      "price": "Price",
+      "formType": "Form Type"
+    },
+    "noData": {
+      "appointments": "No appointments yet",
+      "quiz": "No quiz results yet",
+      "calculator": "No calculator leads yet",
+      "contacts": "No contact forms yet"
+    }
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "services": "Services",
+    "contact": "Contact",
+    "allRightsReserved": "All rights reserved",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
+  },
+  "seo": {
+    "home": {
+      "title": "Free Smile - Dental Clinic in Kyiv | Veneers, Implants",
+      "description": "Free Smile - premium dentistry in Kyiv. 10+ years of experience. Implants, veneers, aligners. Free consultation. ☎ +38 (067) 123-45-67"
+    },
+    "services": {
+      "title": "Free Smile Dental Services | Veneers, Implants, Aligners",
+      "description": "Full range of dental services: dental implants, veneers, aligners, surgery, pediatric dentistry. Modern equipment. Free consultation."
+    },
+    "about": {
+      "title": "About Free Smile Clinic | Our Team, Technologies and Experience",
+      "description": "Free Smile - team of professionals with 10+ years of experience. Modern equipment, international certificates, individual approach to each patient."
+    },
+    "contacts": {
+      "title": "Free Smile Contacts | Address, Phone, Appointment Booking",
+      "description": "Free Smile clinic in the center of Kyiv. Address: 10 Khreshchatyk St. Phone: +38 (067) 123-45-67. Book appointment online. Open Mon-Sat."
+    }
+  },
+  "messages": {
+    "success": {
+      "appointmentCreated": "Thank you for your request! Our manager will contact you shortly.",
+      "quizCompleted": "Thank you! Our manager will contact you shortly with a personalized recommendation.",
+      "calculatorSent": "Thank you! Our manager will contact you for an accurate calculation."
+    },
+    "error": {
+      "general": "An error occurred. Please try again or call us.",
+      "invalidPassword": "Invalid password"
+    }
+  }
+}
